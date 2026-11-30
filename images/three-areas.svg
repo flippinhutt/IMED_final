@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" width="840" height="340" role="img" aria-labelledby="three-areas-title three-areas-desc">
+  <title id="three-areas-title">The Three Areas of Git</title>
+  <desc id="three-areas-desc">Diagram illustrating how files move from the Working Directory to the Staging Area with git add, and into the Local Repository with git commit.</desc>
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1c1e21"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b03a1e"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#525866"/>
+    </marker>
+  </defs>
+
+  <rect width="840" height="340" rx="12" fill="#f5f5f2" stroke="#dcdedf" stroke-width="1.5"/>
+
+  <!-- Box 1: Working Directory -->
+  <rect x="44" y="92" width="210" height="148" rx="10" fill="#ffffff" stroke="#c5cad3" stroke-width="1.5"/>
+  <rect x="44" y="92" width="210" height="38" rx="10" fill="#e9ecf0"/>
+  <rect x="44" y="116" width="210" height="14" fill="#e9ecf0"/>
+  <text x="149" y="116" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1c1e21">1. Working Directory</text>
+  <text x="149" y="158" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#434956">Your project folder</text>
+  <text x="149" y="178" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#434956">where files are edited.</text>
+  <rect x="74" y="198" width="150" height="26" rx="5" fill="#f5f5f2" stroke="#dcdedf"/>
+  <text x="149" y="215" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#1c1e21">index.html (modified)</text>
+
+  <!-- Box 2: Staging Area -->
+  <rect x="315" y="92" width="210" height="148" rx="10" fill="#ffffff" stroke="#b03a1e" stroke-width="2"/>
+  <rect x="315" y="92" width="210" height="38" rx="10" fill="#fbece8"/>
+  <rect x="315" y="116" width="210" height="14" fill="#fbece8"/>
+  <text x="420" y="116" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#8d2c15">2. Staging Area</text>
+  <text x="420" y="158" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#434956">Draft checklist for the</text>
+  <text x="420" y="178" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#434956">next commit snapshot.</text>
+  <rect x="345" y="198" width="150" height="26" rx="5" fill="#fdf6f4" stroke="#ecc5ba"/>
+  <text x="420" y="215" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#8d2c15">index.html (staged)</text>
+
+  <!-- Box 3: Local Repository -->
+  <rect x="586" y="92" width="210" height="148" rx="10" fill="#ffffff" stroke="#2e7d5b" stroke-width="2"/>
+  <rect x="586" y="92" width="210" height="38" rx="10" fill="#e8f3ee"/>
+  <rect x="586" y="116" width="210" height="14" fill="#e8f3ee"/>
+  <text x="691" y="116" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1e5c41">3. Local Repository</text>
+  <text x="691" y="158" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#434956">Permanent history stored</text>
+  <text x="691" y="178" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#434956">inside the .git folder.</text>
+  <rect x="616" y="198" width="150" height="26" rx="5" fill="#f2f8f5" stroke="#bfe0d0"/>
+  <text x="691" y="215" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#1e5c41">commit 4f9a21d</text>
+
+  <!-- Forward Arrow 1: git add -->
+  <line x1="254" y1="154" x2="307" y2="154" stroke="#b03a1e" stroke-width="2.5" marker-end="url(#arrow-accent)"/>
+  <rect x="249" y="48" width="72" height="26" rx="5" fill="#1c1e21"/>
+  <text x="285" y="65" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="600" fill="#ffffff">git add</text>
+  <line x1="285" y1="74" x2="285" y2="146" stroke="#b03a1e" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+  <!-- Forward Arrow 2: git commit -->
+  <line x1="525" y1="154" x2="578" y2="154" stroke="#1c1e21" stroke-width="2.5" marker-end="url(#arrow-dark)"/>
+  <rect x="511" y="48" width="90" height="26" rx="5" fill="#1c1e21"/>
+  <text x="556" y="65" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="600" fill="#ffffff">git commit</text>
+  <line x1="556" y1="74" x2="556" y2="146" stroke="#1c1e21" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+  <!-- Return Arrow: git restore / git switch -->
+  <path d="M 691 240 L 691 286 L 149 286 L 149 248" fill="none" stroke="#525866" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-muted)"/>
+  <rect x="315" y="272" width="210" height="28" rx="6" fill="#ffffff" stroke="#c5cad3"/>
+  <text x="420" y="290" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#434956">git restore / git switch</text>
+</svg>

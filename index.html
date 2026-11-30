@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A practical, step-by-step guide to Git version control covering the staging area, daily commit workflow, branching, and syncing with GitHub.">
+  <title>Git Field Guide | Practical Version Control Tutorial</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">git/</span>
+        <span class="brand-name">Git Field Guide</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        <span>Menu</span>
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#foundations">Foundations</a></li>
+          <li><a href="#workflow">Daily Workflow</a></li>
+          <li><a href="#branching">Branching</a></li>
+          <li><a href="#reference">Commands</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Version Control Basics</p>
+          <h1 id="hero-heading">Learning Git from the inside out.</h1>
+          <p class="lead">
+            Git tracks changes to your files over time so you can experiment freely,
+            keep a clean history of your work, and collaborate without overwriting
+            anyone else's code.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#foundations">Start with the basics</a>
+            <a class="btn btn-secondary" href="#reference">Browse command reference</a>
+          </div>
+        </div>
+
+        <figure class="terminal-card">
+          <figcaption class="terminal-bar" id="hero-terminal-label">
+            <span class="terminal-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+            <span class="terminal-title">~/projects/portfolio</span>
+          </figcaption>
+          <pre class="terminal-body" role="region" aria-labelledby="hero-terminal-label" tabindex="0"><code><span class="prompt">$</span> git status
+On branch main
+Changes not staged for commit:
+  modified:   index.html
+
+<span class="prompt">$</span> git add index.html
+<span class="prompt">$</span> git commit -m "Update navigation links"
+[main 4f9a21d] Update navigation links
+ 1 file changed, 8 insertions(+), 3 deletions(-)</code></pre>
+        </figure>
+      </div>
+    </section>
+
+    <section id="foundations" class="section" aria-labelledby="foundations-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Part 1 &middot; Core Mental Model</p>
+          <h2 id="foundations-heading">How Git tracks your files</h2>
+          <p class="section-intro">
+            Most confusion with Git comes from skipping how it separates editing from saving.
+            Unlike a regular "Save" button, Git uses three distinct places to manage changes.
+          </p>
+        </div>
+
+        <figure class="diagram-frame">
+          <img
+            src="images/three-areas.svg"
+            alt="Diagram showing files moving from the Working Directory to the Staging Area using git add, and into the Local Repository using git commit, with git restore returning older versions."
+            width="840"
+            height="340"
+          >
+          <figcaption>
+            Figure 1: Files pass through the staging area before becoming a permanent commit in your local repository.
+          </figcaption>
+        </figure>
+
+        <div class="card-grid three-col">
+          <article class="info-card">
+            <span class="step-badge">01</span>
+            <h3>Working Directory</h3>
+            <p>
+              This is the normal project folder open in your code editor. You can edit,
+              rename, or delete files here at any time without affecting saved history.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="step-badge">02</span>
+            <h3>Staging Area (Index)</h3>
+            <p>
+              A preparation list for your next snapshot. Running <code>git add</code> picks
+              exactly which modified files belong together in the upcoming commit.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <span class="step-badge">03</span>
+            <h3>Local Repository (<code>.git</code>)</h3>
+            <p>
+              Once you run <code>git commit</code>, Git records a permanent, timestamped
+              snapshot inside the hidden <code>.git</code> folder on your machine.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section section-alt" aria-labelledby="workflow-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Part 2 &middot; Step-by-Step</p>
+          <h2 id="workflow-heading">The daily commit and sync workflow</h2>
+          <p class="section-intro">
+            In day-to-day work, nearly everything revolves around five repeatable steps.
+            Select a stage below to inspect the commands and what Git outputs.
+          </p>
+        </div>
+
+        <div class="workflow-explorer">
+          <div class="workflow-tabs" role="tablist" aria-label="Git daily workflow stages">
+            <button
+              type="button"
+              role="tab"
+              id="tab-configure"
+              class="workflow-tab is-active"
+              aria-selected="true"
+              aria-controls="panel-configure"
+              tabindex="0"
+            >
+              1. Configure
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-init"
+              class="workflow-tab"
+              aria-selected="false"
+              aria-controls="panel-init"
+              tabindex="-1"
+            >
+              2. Initialize
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-stage"
+              class="workflow-tab"
+              aria-selected="false"
+              aria-controls="panel-stage"
+              tabindex="-1"
+            >
+              3. Stage
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-commit"
+              class="workflow-tab"
+              aria-selected="false"
+              aria-controls="panel-commit"
+              tabindex="-1"
+            >
+              4. Commit
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-sync"
+              class="workflow-tab"
+              aria-selected="false"
+              aria-controls="panel-sync"
+              tabindex="-1"
+            >
+              5. Push &amp; Pull
+            </button>
+          </div>
+
+          <div class="workflow-panels">
+            <div
+              id="panel-configure"
+              class="workflow-panel"
+              role="tabpanel"
+              aria-labelledby="tab-configure"
+            >
+              <div class="panel-grid">
+                <div>
+                  <h3>Set your identity once per computer</h3>
+                  <p>
+                    Every commit records an author name and email address. Before creating
+                    your first repository, set those values globally so Git knows who made
+                    each change.
+                  </p>
+                  <ul class="bullet-list">
+                    <li>Use the same email linked to your GitHub account.</li>
+                    <li>Set <code>main</code> as your default initial branch name.</li>
+                    <li>Verify your settings anytime with <code>git config --list</code>.</li>
+                  </ul>
+                </div>
+                <pre class="code-snippet" role="region" aria-label="Configure Git user settings" tabindex="0"><code><span class="prompt">$</span> git config --global user.name "Your Name"
+<span class="prompt">$</span> git config --global user.email "you@example.com"
+<span class="prompt">$</span> git config --global init.defaultBranch main</code></pre>
+              </div>
+            </div>
+
+            <div
+              id="panel-init"
+              class="workflow-panel"
+              role="tabpanel"
+              aria-labelledby="tab-init"
+              hidden
+            >
+              <div class="panel-grid">
+                <div>
+                  <h3>Start a new repository or clone an existing one</h3>
+                  <p>
+                    If your project folder already exists on your computer, run
+                    <code>git init</code> inside it. If the project already lives on GitHub,
+                    use <code>git clone</code> to download a complete local copy with its history.
+                  </p>
+                  <ul class="bullet-list">
+                    <li>Never run <code>git init</code> inside your Desktop or home folder.</li>
+                    <li>Always <code>cd</code> into your specific project directory first.</li>
+                  </ul>
+                </div>
+                <pre class="code-snippet" role="region" aria-label="Initialize or clone a repository" tabindex="0"><code><span class="prompt">$</span> cd my-website
+<span class="prompt">$</span> git init
+Initialized empty Git repository in .../my-website/.git/
+
+<span class="comment"># Or copy an existing remote project:</span>
+<span class="prompt">$</span> git clone https://github.com/user/repo.git</code></pre>
+              </div>
+            </div>
+
+            <div
+              id="panel-stage"
+              class="workflow-panel"
+              role="tabpanel"
+              aria-labelledby="tab-stage"
+              hidden
+            >
+              <div class="panel-grid">
+                <div>
+                  <h3>Check status and stage intentional changes</h3>
+                  <p>
+                    Run <code>git status</code> often—it never alters files and always tells
+                    you which branch you are on and what has changed. Then use <code>git add</code>
+                    to move finished edits into the staging area.
+                  </p>
+                  <ul class="bullet-list">
+                    <li><code>git add index.html</code> stages a single file.</li>
+                    <li><code>git add .</code> stages all modified and new files in the folder.</li>
+                    <li>Run <code>git diff</code> to review line-by-line changes before staging.</li>
+                  </ul>
+                </div>
+                <pre class="code-snippet" role="region" aria-label="Check status and stage files" tabindex="0"><code><span class="prompt">$</span> git status
+Untracked files:
+  css/styles.css
+  index.html
+
+<span class="prompt">$</span> git add index.html css/styles.css
+<span class="prompt">$</span> git status -s
+A  css/styles.css
+A  index.html</code></pre>
+              </div>
+            </div>
+
+            <div
+              id="panel-commit"
+              class="workflow-panel"
+              role="tabpanel"
+              aria-labelledby="tab-commit"
+              hidden
+            >
+              <div class="panel-grid">
+                <div>
+                  <h3>Record a focused snapshot with a clear message</h3>
+                  <p>
+                    A good commit captures one logical unit of work—such as building the
+                    footer or fixing a responsive breakpoint—paired with a short, imperative
+                    message explaining what the commit does.
+                  </p>
+                  <ul class="bullet-list">
+                    <li>Write messages in present imperative tense: "Add contact form".</li>
+                    <li>Inspect past commits using <code>git log --oneline</code>.</li>
+                  </ul>
+                </div>
+                <pre class="code-snippet" role="region" aria-label="Commit staged files and view log" tabindex="0"><code><span class="prompt">$</span> git commit -m "Add responsive header and footer"
+[main 82c10e4] Add responsive header and footer
+ 2 files changed, 94 insertions(+)
+
+<span class="prompt">$</span> git log --oneline
+82c10e4 Add responsive header and footer
+4f9a21d Initial project structure</code></pre>
+              </div>
+            </div>
+
+            <div
+              id="panel-sync"
+              class="workflow-panel"
+              role="tabpanel"
+              aria-labelledby="tab-sync"
+              hidden
+            >
+              <div class="panel-grid">
+                <div>
+                  <h3>Share commits with a remote repository</h3>
+                  <p>
+                    Commits live locally on your computer until you push them. Adding a
+                    remote named <code>origin</code> connects your local history to GitHub
+                    so you can back up work and pull updates from collaborators.
+                  </p>
+                  <ul class="bullet-list">
+                    <li><code>git push -u origin main</code> links your branch the first time.</li>
+                    <li>Subsequent uploads only require <code>git push</code>.</li>
+                    <li>Run <code>git pull</code> before starting work on a shared repo.</li>
+                  </ul>
+                </div>
+                <pre class="code-snippet" role="region" aria-label="Push and pull with a remote repository" tabindex="0"><code><span class="prompt">$</span> git remote add origin https://github.com/user/repo.git
+<span class="prompt">$</span> git push -u origin main
+Branch 'main' set up to track 'origin/main'.
+
+<span class="comment"># Later, download teammate updates:</span>
+<span class="prompt">$</span> git pull</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="diagram-frame diagram-spaced">
+          <img
+            src="images/remote-sync.svg"
+            alt="Diagram illustrating how git push uploads commits to GitHub origin, while git fetch downloads history and git pull fetches and merges remote updates into local working files."
+            width="840"
+            height="340"
+            loading="lazy"
+          >
+          <figcaption>
+            Figure 2: Syncing between your local repository and a remote repository on GitHub.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="branching" class="section" aria-labelledby="branching-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Part 3 &middot; Parallel Work</p>
+          <h2 id="branching-heading">Branching and merging without fear</h2>
+          <p class="section-intro">
+            A branch in Git is simply a movable pointer to a commit. Creating a branch lets you
+            build a new feature or test a layout change while keeping <code>main</code> clean and working.
+          </p>
+        </div>
+
+        <div class="split-layout">
+          <figure class="diagram-frame">
+            <img
+              src="images/branching-model.svg"
+              alt="Commit timeline showing main branch commits C1, C2, and C3, while a feature/nav branch splits from C2 with commits F1 and F2 and merges back into M1 on main."
+              width="840"
+              height="310"
+              loading="lazy"
+            >
+            <figcaption>
+              Figure 3: Developing navigation styles on <code>feature/nav</code> keeps <code>main</code> stable until the merge.
+            </figcaption>
+          </figure>
+
+          <div class="prose-stack">
+            <h3>Creating, switching, and merging</h3>
+            <p>
+              Start every new feature or bug fix from an up-to-date <code>main</code> branch.
+              Modern Git uses <code>git switch</code> to move between branches cleanly without
+              ambiguity.
+            </p>
+            <pre class="code-snippet" role="region" aria-label="Branch creation and merge commands" tabindex="0"><code><span class="comment"># Create and switch to a new branch</span>
+<span class="prompt">$</span> git switch -c feature/nav
+
+<span class="comment"># Work, stage, and commit on feature/nav...</span>
+<span class="prompt">$</span> git switch main
+<span class="prompt">$</span> git merge feature/nav
+<span class="prompt">$</span> git branch -d feature/nav</code></pre>
+            <p class="note-box">
+              <strong>Tip:</strong> Delete feature branches after merging them (<code>git branch -d</code>).
+              The commits remain permanently in <code>main</code>'s history, and your branch list stays tidy.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-block">
+          <h3 id="faq-heading">Common Git questions and troubleshooting</h3>
+          <div class="accordion-list">
+            <details class="accordion-item">
+              <summary>How do I unstage a file if I ran <code>git add</code> by mistake?</summary>
+              <div class="accordion-body">
+                <p>
+                  Run <code>git restore --staged filename</code>. This removes the file from
+                  the staging area without deleting any of your edits in the working directory.
+                </p>
+              </div>
+            </details>
+
+            <details class="accordion-item">
+              <summary>What if I made a typo in my most recent commit message?</summary>
+              <div class="accordion-body">
+                <p>
+                  Before pushing to a shared remote, run <code>git commit --amend -m "Corrected message"</code>.
+                  This replaces the latest commit message cleanly. Avoid amending commits that have
+                  already been pushed to a shared branch.
+                </p>
+              </div>
+            </details>
+
+            <details class="accordion-item">
+              <summary>What happens when two branches edit the same lines (a merge conflict)?</summary>
+              <div class="accordion-body">
+                <p>
+                  Git pauses the merge and marks the conflicting lines inside the file with
+                  <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, and
+                  <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> markers. Open the file, keep the code
+                  you want, delete the conflict markers, then run <code>git add</code> and
+                  <code>git commit</code> to finish the merge.
+                </p>
+              </div>
+            </details>
+
+            <details class="accordion-item">
+              <summary>What is the difference between <code>git fetch</code> and <code>git pull</code>?</summary>
+              <div class="accordion-body">
+                <p>
+                  <code>git fetch</code> downloads new commits from the remote repository so you
+                  can inspect them with <code>git log origin/main</code> without changing your
+                  local files. <code>git pull</code> runs <code>git fetch</code> and immediately
+                  merges those changes into your current branch.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reference" class="section section-alt" aria-labelledby="reference-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Part 4 &middot; Quick Lookup</p>
+          <h2 id="reference-heading">Essential command reference</h2>
+          <p class="section-intro">
+            Filter commands by task or copy a command directly to try in your terminal.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter commands by category">
+          <button type="button" class="filter-chip is-selected" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-chip" data-filter="setup" aria-pressed="false">Setup</button>
+          <button type="button" class="filter-chip" data-filter="changes" aria-pressed="false">Staging &amp; Commits</button>
+          <button type="button" class="filter-chip" data-filter="branching" aria-pressed="false">Branching</button>
+          <button type="button" class="filter-chip" data-filter="remote" aria-pressed="false">Remote Sync</button>
+          <button type="button" class="filter-chip" data-filter="undo" aria-pressed="false">Inspect &amp; Undo</button>
+        </div>
+
+        <p id="copy-status" class="sr-only" aria-live="polite"></p>
+
+        <div class="command-grid" id="command-grid">
+          <article class="cmd-card" data-category="setup">
+            <div class="cmd-top">
+              <span class="cmd-tag">Setup</span>
+              <button type="button" class="copy-btn" data-copy="git init">Copy</button>
+            </div>
+            <h3 class="cmd-name"><code>git init</code></h3>
+            <p>Creates a new hidden <code>.git</code> repository inside the current project folder.</p>
+          </article>
+
+          <article class="cmd-card" data-category="setup">
+            <div class="cmd-top">
+              <span class="cmd-tag">Setup</span>
+              <button type="button" class="copy-btn" data-copy="git clone &lt;url&gt;">Copy</button>
+            </div>
+            <h3 class="cmd-name"><code>git clone &lt;url&gt;</code></h3>
+            <p>Downloads an existing remote repository and its full commit history to your computer.</p>
+          </article>
+
+          <article class="cmd-card" data-category="changes">
+            <div class="cmd-top">
+              <span class="cmd-tag">Staging &amp; Commits</span>
+              <button type="button" class="copy-btn" data-copy="git status">Copy</button>
+            </div>
+            <h3 class="cmd-name"><code>git status</code></h3>
+            <p>Shows your active branch along with modified, untracked, and staged files.</p>
+          </article>
+
+          <article class="cmd-card" data-category="changes">
+            <div class="cmd-top">
+              <span class="cmd-tag">Staging &amp; Commits</span>
+              <button type="button" class="copy-btn" data-copy="git add .">Copy</button>
+            </div>
+            <h3 class="cmd-name"><code>git add .</code></h3>
+            <p>Adds all new and modified files in the current directory to the staging area.</p>
+          </article>
+
+          <article class="cmd-card" data-category="changes">
+            <div class="cmd-top">
+              <span class="cmd-tag">Staging &amp; Commits</span>
+              <button type="button" class="copy-btn" data-copy='git commit -m "Describe change"'>Copy</button>
+            </div>
+            <h3 class="cmd-name"><code>git commit -m "..."</code></h3>
+            <p>Saves everything currently in the staging area as a permanent snapshot in history.</p>
+          </article>
+
+          <article class="cmd-card" data-category="branching">
+            <div class="cmd-top">
+              <span class="cmd-tag">Branching</span>
+              <button type="button" class="copy-btn" data-copy="git switch -c feature-name">Copy</button>
+            </div>
+            <h3 class="cmd-name"><code>git switch -c &lt;branch&gt;</code></h3>
+            <p>Creates a new branch from your current commit and immediately switches to it.</p>
+          </article>
+
+          <article class="cmd-card" data-category="branching">
+            <div class="cmd-top">
+              <span class="cmd-tag">Branching</span>
+              <button type="button" class="copy-btn" data-copy="git merge feature-name">Copy</button>
+            </div>
+            <h3 class="cmd-name"><code>git merge &lt;branch&gt;</code></h3>
+            <p>Combines commits from the specified branch into whichever branch is currently active.</p>
+          </article>
+
+          <article class="cmd-card" data-category="remote">
+            <div class="cmd-top">
+              <span class="cmd-tag">Remote Sync</span>
+              <button type="button" class="copy-btn" data-copy="git push -u origin main">Copy</button>
+            </div>
+            <h3 class="cmd-name"><code>git push -u origin main</code></h3>
+            <p>Uploads local commits on <code>main</code> to GitHub and remembers the tracking link.</p>
+          </article>
+
+          <article class="cmd-card" data-category="remote">
+            <div class="cmd-top">
+              <span class="cmd-tag">Remote Sync</span>
+              <button type="button" class="copy-btn" data-copy="git pull">Copy</button>
+            </div>
+            <h3 class="cmd-name"><code>git pull</code></h3>
+            <p>Fetches new commits from the remote repository and merges them into your local branch.</p>
+          </article>
+
+          <article class="cmd-card" data-category="undo">
+            <div class="cmd-top">
+              <span class="cmd-tag">Inspect &amp; Undo</span>
+              <button type="button" class="copy-btn" data-copy="git log --oneline">Copy</button>
+            </div>
+            <h3 class="cmd-name"><code>git log --oneline</code></h3>
+            <p>Lists commit history in a compact format with short commit IDs and messages.</p>
+          </article>
+
+          <article class="cmd-card" data-category="undo">
+            <div class="cmd-top">
+              <span class="cmd-tag">Inspect &amp; Undo</span>
+              <button type="button" class="copy-btn" data-copy="git restore --staged &lt;file&gt;">Copy</button>
+            </div>
+            <h3 class="cmd-name"><code>git restore --staged &lt;file&gt;</code></h3>
+            <p>Unstages a file while preserving your edits in the working directory.</p>
+          </article>
+
+          <article class="cmd-card" data-category="undo">
+            <div class="cmd-top">
+              <span class="cmd-tag">Inspect &amp; Undo</span>
+              <button type="button" class="copy-btn" data-copy="git revert &lt;commit&gt;">Copy</button>
+            </div>
+            <h3 class="cmd-name"><code>git revert &lt;commit&gt;</code></h3>
+            <p>Creates a brand-new commit that safely reverses an earlier commit without rewriting history.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <div class="about-card">
+          <p class="section-kicker">About This Guide</p>
+          <h2 id="about-heading">Built for students learning version control</h2>
+          <p>
+            Created by <strong>Ryan Hutto</strong> as a semester project for
+            <strong>IMED 1341 (Interface Design)</strong> in November 2026.
+          </p>
+          <p>
+            Many beginners memorize Git commands without knowing what happens behind the
+            scenes. This guide focuses on the mental model first—how the working folder,
+            staging area, and commit graph fit together—so commands make sense when you
+            need them on real web projects.
+          </p>
+        </div>
+
+        <section class="sources-card" aria-labelledby="sources-heading">
+          <p class="section-kicker">Attribution</p>
+          <h2 id="sources-heading">Sources and image credits</h2>
+          <ul class="sources-list">
+            <li>
+              Chacon, Scott, and Ben Straub. <cite>Pro Git</cite>. 2nd ed., Apress, 2014,
+              <a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener noreferrer">git-scm.com/book/en/v2</a>.
+            </li>
+            <li>
+              <cite>Git Reference Manual</cite>. Software Freedom Conservancy,
+              <a href="https://git-scm.com/doc" target="_blank" rel="noopener noreferrer">git-scm.com/doc</a>.
+            </li>
+            <li>
+              <cite>GitHub Docs: Get Started with Git</cite>. GitHub,
+              <a href="https://docs.github.com/en/get-started" target="_blank" rel="noopener noreferrer">docs.github.com/en/get-started</a>.
+            </li>
+          </ul>
+          <p class="image-credit-note">
+            <strong>Image credits:</strong> Figures 1, 2, and 3 (<code>three-areas.svg</code>,
+            <code>remote-sync.svg</code>, and <code>branching-model.svg</code>) are original vector
+            diagrams created by Ryan Hutto for this project.
+          </p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-disclaimer">
+        This site is for a semester project in IMED 1341. Created by Ryan Hutto, November 2026.
+      </p>
+      <ul class="footer-links">
+        <li><a href="#privacy-policy" id="privacy-link">Privacy Policy</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <dialog id="privacy-policy" class="modal-dialog" aria-labelledby="privacy-title">
+    <div class="modal-header">
+      <h2 id="privacy-title">Privacy Policy</h2>
+      <form method="dialog">
+        <button type="submit" class="modal-close" aria-label="Close privacy policy">&times;</button>
+      </form>
+    </div>
+    <div class="modal-body">
+      <p>
+        <strong>Effective Date:</strong> November 2026
+      </p>
+      <p>
+        This website is a static educational project created for IMED 1341 (Interface Design).
+        It does not collect, store, sell, or share personal information, account credentials,
+        or payment details.
+      </p>
+      <p>
+        This site does not use advertising cookies, analytics trackers, or user accounts.
+        Standard server access logs (such as IP address or browser type) may be recorded
+        automatically by the hosting provider (GitHub Pages) in accordance with its own
+        privacy statement.
+      </p>
+      <p>
+        External links to official Git and GitHub documentation lead to third-party sites
+        governed by their own privacy policies.
+      </p>
+    </div>
+    <div class="modal-footer">
+      <form method="dialog">
+        <button type="submit" class="btn btn-primary">Close</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>

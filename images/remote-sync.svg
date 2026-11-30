@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" width="840" height="340" role="img" aria-labelledby="remote-sync-title remote-sync-desc">
+  <title id="remote-sync-title">Local and Remote Repository Sync</title>
+  <desc id="remote-sync-desc">Diagram showing how git push, git fetch, git pull, and git clone synchronize a local repository with a remote repository such as GitHub.</desc>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f5380"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b03a1e"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e5c41"/>
+    </marker>
+  </defs>
+
+  <rect width="840" height="340" rx="12" fill="#f5f5f2" stroke="#dcdedf" stroke-width="1.5"/>
+
+  <!-- Left Container: Local Machine -->
+  <rect x="44" y="42" width="268" height="256" rx="10" fill="#ffffff" stroke="#c5cad3" stroke-width="1.5"/>
+  <text x="178" y="72" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1c1e21">Your Computer (Local)</text>
+
+  <rect x="70" y="94" width="216" height="76" rx="8" fill="#f5f5f2" stroke="#dcdedf"/>
+  <text x="178" y="122" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#1c1e21">Working Files</text>
+  <text x="178" y="144" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#525866">main (active branch)</text>
+
+  <rect x="70" y="192" width="216" height="82" rx="8" fill="#eef4f9" stroke="#b9d0e4"/>
+  <text x="178" y="220" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="600" fill="#1f5380">Local .git History</text>
+  <text x="178" y="242" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#355570">commits + origin/main</text>
+
+  <!-- Right Container: Remote Repository -->
+  <rect x="528" y="42" width="268" height="256" rx="10" fill="#ffffff" stroke="#1f5380" stroke-width="1.5"/>
+  <text x="662" y="72" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1f5380">GitHub Remote (origin)</text>
+
+  <rect x="554" y="108" width="216" height="148" rx="8" fill="#f7f9fb" stroke="#c5d6e6"/>
+  <text x="662" y="142" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#1c1e21">Shared Repository</text>
+  <text x="662" y="166" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#434956">Central copy where</text>
+  <text x="662" y="185" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" fill="#434956">collaborators sync work</text>
+  <rect x="582" y="204" width="160" height="28" rx="5" fill="#1c1e21"/>
+  <text x="662" y="222" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#ffffff">github.com/user/repo</text>
+
+  <!-- Arrow 1: git push -->
+  <line x1="292" y1="224" x2="544" y2="224" stroke="#b03a1e" stroke-width="2.5" marker-end="url(#arr-rust)"/>
+  <rect x="348" y="208" width="144" height="30" rx="6" fill="#fbece8" stroke="#b03a1e"/>
+  <text x="420" y="227" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12.5" font-weight="700" fill="#8d2c15">git push</text>
+
+  <!-- Arrow 2: git fetch -->
+  <line x1="544" y1="168" x2="292" y2="168" stroke="#1f5380" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+  <rect x="340" y="152" width="160" height="30" rx="6" fill="#eef4f9" stroke="#1f5380"/>
+  <text x="420" y="171" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1f5380">git fetch (history)</text>
+
+  <!-- Arrow 3: git pull -->
+  <line x1="544" y1="112" x2="292" y2="112" stroke="#1e5c41" stroke-width="2.5" marker-end="url(#arr-green)"/>
+  <rect x="330" y="96" width="180" height="30" rx="6" fill="#e8f3ee" stroke="#1e5c41"/>
+  <text x="420" y="115" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1e5c41">git pull (fetch+merge)</text>
+
+  <!-- Bottom note: git clone -->
+  <rect x="330" y="264" width="180" height="28" rx="6" fill="#ffffff" stroke="#c5cad3"/>
+  <text x="420" y="282" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#434956">git clone (first copy)</text>
+</svg>

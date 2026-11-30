@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 310" width="840" height="310" role="img" aria-labelledby="branch-title branch-desc">
+  <title id="branch-title">Branching and Merging Commit Graph</title>
+  <desc id="branch-desc">Commit timeline showing main branch commits C1, C2, and C3, while a feature/nav branch splits from C2 with commits F1 and F2 before merging back into M1 on main.</desc>
+
+  <rect width="840" height="310" rx="12" fill="#f5f5f2" stroke="#dcdedf" stroke-width="1.5"/>
+
+  <!-- Main branch track -->
+  <line x1="90" y1="104" x2="730" y2="104" stroke="#1c1e21" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Feature branch curve -->
+  <path d="M 240 104 C 295 104, 300 206, 360 206 L 540 206 C 600 206, 610 104, 670 104" fill="none" stroke="#b03a1e" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Branch badges -->
+  <rect x="64" y="42" width="76" height="28" rx="6" fill="#1c1e21"/>
+  <text x="102" y="61" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700" fill="#ffffff">main</text>
+  <line x1="102" y1="70" x2="102" y2="86" stroke="#1c1e21" stroke-width="2"/>
+
+  <rect x="330" y="246" width="124" height="28" rx="6" fill="#fbece8" stroke="#b03a1e" stroke-width="1.5"/>
+  <text x="392" y="265" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12.5" font-weight="700" fill="#8d2c15">feature/nav</text>
+  <line x1="392" y1="224" x2="392" y2="246" stroke="#b03a1e" stroke-width="2"/>
+
+  <rect x="628" y="42" width="108" height="28" rx="6" fill="#e8f3ee" stroke="#1e5c41" stroke-width="1.5"/>
+  <text x="682" y="61" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1e5c41">HEAD -> main</text>
+  <line x1="670" y1="70" x2="670" y2="86" stroke="#1e5c41" stroke-width="2"/>
+
+  <!-- Commit nodes on main -->
+  <circle cx="102" cy="104" r="18" fill="#ffffff" stroke="#1c1e21" stroke-width="3.5"/>
+  <text x="102" y="109" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#1c1e21">C1</text>
+  <text x="102" y="142" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#434956">Initial commit</text>
+
+  <circle cx="240" cy="104" r="18" fill="#ffffff" stroke="#1c1e21" stroke-width="3.5"/>
+  <text x="240" y="109" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#1c1e21">C2</text>
+  <text x="240" y="142" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#434956">Base layout</text>
+
+  <circle cx="450" cy="104" r="18" fill="#ffffff" stroke="#1c1e21" stroke-width="3.5"/>
+  <text x="450" y="109" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#1c1e21">C3</text>
+  <text x="450" y="142" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#434956">Typo fix</text>
+
+  <circle cx="670" cy="104" r="20" fill="#e8f3ee" stroke="#1e5c41" stroke-width="3.5"/>
+  <text x="670" y="109" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#1e5c41">M1</text>
+  <text x="670" y="142" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#1e5c41">Merge commit</text>
+
+  <!-- Commit nodes on feature/nav -->
+  <circle cx="392" cy="206" r="18" fill="#ffffff" stroke="#b03a1e" stroke-width="3.5"/>
+  <text x="392" y="211" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#8d2c15">F1</text>
+  <text x="392" y="177" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#8d2c15">Add header HTML</text>
+
+  <circle cx="536" cy="206" r="18" fill="#ffffff" stroke="#b03a1e" stroke-width="3.5"/>
+  <text x="536" y="211" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#8d2c15">F2</text>
+  <text x="536" y="177" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#8d2c15">Style nav links</text>
+</svg>
